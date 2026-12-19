@@ -1,0 +1,17 @@
+name: Check tap
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check Ruby syntax
+        run: find Casks Formula -name '*.rb' -print0 | xargs -0 -r -n1 ruby -c
+      - name: Compare the Mesh cask and Sparkle feed
+        run: python3 scripts/check_mesh.py
+      - name: Test release consistency checks
+        run: python3 -m unittest discover -s scripts
