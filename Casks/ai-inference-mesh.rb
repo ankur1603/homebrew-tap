@@ -1,8 +1,8 @@
 cask "ai-inference-mesh" do
-  version "0.1.0-preview.2"
-  sha256 "d4f58d34f0386b10140e8aced56d56417ecb8b39ddd5b63aefeb94141bc17929"
+  version "0.1.0-preview.3"
+  sha256 "a40c0aed19e1c9d94e61c3764480acffeed2d2e61e8dea381a15a4cab4b5dcd9"
 
-  url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-preview-v0.1.0-preview.2/Mesh.app.zip"
+  url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-preview-v0.1.0-preview.3/Mesh.app.zip"
   name "Mesh"
   desc "Run distributed inference on a local network"
   homepage "https://github.com/ankur1603/ai-inference-mesh"
