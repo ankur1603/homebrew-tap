@@ -1,9 +1,9 @@
 class MeshLocal < Formula
   desc "Build and run the Mesh menu bar app and inference portal locally"
   homepage "https://github.com/ankur1603/ai-inference-mesh"
-  url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-local-v0.1.0-preview.11/mesh-source.tar.gz"
-  version "0.1.0-preview.11"
-  sha256 "4950342571c49b8faafc6eb85f7df428ee1a6b94a64e3cd012441ed85f0ffd73"
+  url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-local-v0.1.0-preview.12/mesh-source.tar.gz"
+  version "0.1.0-preview.12"
+  sha256 "2ba8793f33e376e9b5d9ea08f53fa3b1740f30ee4335fc98498a1d21d4cc804d"
 
   preserve_rpath
 
@@ -14,8 +14,8 @@ class MeshLocal < Formula
   depends_on "wireguard-tools"
 
   resource "runtime" do
-    url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-local-v0.1.0-preview.6/mesh-runtime-arm64.tar.gz"
-    sha256 "fef1b40e5ccf59d353c2d136b3cee4bd4e711ccc1472d5ad3826972104f3cca4"
+    url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-local-v0.1.0-preview.12/mesh-runtime-arm64.tar.gz"
+    sha256 "0858b6c9ea83f8bd7a78ff71a0d8c7dba82d15c110362e29d43746b8df15c282"
   end
 
   def install
