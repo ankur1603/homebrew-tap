@@ -1,9 +1,9 @@
 class MeshLocal < Formula
   desc "Build and run the Mesh menu bar app and inference portal locally"
   homepage "https://github.com/ankur1603/ai-inference-mesh"
-  url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-local-v0.1.0-preview.7/mesh-source.tar.gz"
-  version "0.1.0-preview.7"
-  sha256 "e318e66953ce08f36916318c4740afc47879a8ad700f7b7359c6917fe3c55afc"
+  url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-local-v0.1.0-preview.8/mesh-source.tar.gz"
+  version "0.1.0-preview.8"
+  sha256 "17a9ccaa510381f77fecd060550cfa49182a9a1a069b9377653494ca5c2b490d"
 
   preserve_rpath
 
@@ -29,6 +29,20 @@ class MeshLocal < Formula
     (bin/"mesh-local").write <<~SH
       #!/bin/bash
       set -e
+      if [[ "$1" == --version || "$1" == version ]]; then
+        exec "#{opt_libexec}/Mesh.app/Contents/Resources/runtime/mesh" version
+      fi
+      if [[ "$1" == reset ]]; then
+        if [[ -n "$MESH_DATA_DIR" ]]; then
+          echo "Recovery supports only the default Mesh data directory." >&2
+          exit 2
+        fi
+        if [[ "$#" != 2 || ! "$2" =~ ^--(layers|leave|all)$ ]]; then
+          echo "Usage: mesh-local reset --layers | --leave | --all" >&2
+          exit 2
+        fi
+        exec /usr/bin/open -n "#{opt_libexec}/Mesh.app" --args "$@"
+      fi
       exec /usr/bin/open "#{opt_libexec}/Mesh.app" --args "$@"
     SH
   end
@@ -45,12 +59,14 @@ class MeshLocal < Formula
       Select Open Dashboard and optionally Launch at Login. The existing Mesh
       data directory is reused. The loopback portal opens without a password.
       Automatic daily updates are enabled in the app menu.
+      Reset & Recovery requires confirmation before removing local data.
     EOS
   end
 
   test do
     runtime = libexec/"Mesh.app/Contents/Resources/runtime"
     assert_equal version.to_s, shell_output("#{runtime}/mesh version").strip
+    assert_equal version.to_s, shell_output("#{bin}/mesh-local --version").strip
     system runtime/"mesh-vpn", "bootstrap", "request", "-h"
     system "/usr/bin/codesign", "--verify", "--strict", libexec/"Mesh.app"
   end
