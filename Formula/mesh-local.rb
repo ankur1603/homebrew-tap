@@ -5,6 +5,9 @@ class MeshLocal < Formula
   version "0.1.0-preview.6"
   sha256 "e42a0fdd90b0e651c91abfdc250f16e4fc9908b92b509042919ed9f3fe6b5693"
 
+  revision 1
+  preserve_rpath
+
   depends_on "go" => :build
   depends_on arch: :arm64
   depends_on macos: :sonoma
@@ -19,6 +22,9 @@ class MeshLocal < Formula
   def install
     deps = buildpath/"deps"
     resource("runtime").stage deps
+    # Optional Tcl extensions are unused by MLX and have non-relocatable IDs.
+    (deps/"python/lib/itcl4.3.5").rmtree
+    (deps/"python/lib/thread3.0.4").rmtree
     ENV["GOCACHE"] = buildpath/"go-cache"
     system "/bin/bash", "macos/formula-build.sh", libexec/"Mesh.app", deps, version.to_s
     (bin/"mesh-local").write <<~SH
@@ -26,6 +32,12 @@ class MeshLocal < Formula
       set -e
       exec /usr/bin/open "#{opt_libexec}/Mesh.app" --args "$@"
     SH
+  end
+
+  def post_install
+    # Homebrew updates Python INSTALLER metadata and library paths after install.
+    system "/usr/bin/codesign", "--force", "--sign", "-", libexec/"Mesh.app"
+    system "/usr/bin/codesign", "--verify", "--strict", libexec/"Mesh.app"
   end
 
   def caveats
