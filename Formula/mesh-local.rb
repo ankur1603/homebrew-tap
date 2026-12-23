@@ -1,11 +1,10 @@
 class MeshLocal < Formula
   desc "Build and run the Mesh menu bar app and inference portal locally"
   homepage "https://github.com/ankur1603/ai-inference-mesh"
-  url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-local-v0.1.0-preview.6/mesh-source.tar.gz"
-  version "0.1.0-preview.6"
-  sha256 "e42a0fdd90b0e651c91abfdc250f16e4fc9908b92b509042919ed9f3fe6b5693"
+  url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-local-v0.1.0-preview.7/mesh-source.tar.gz"
+  version "0.1.0-preview.7"
+  sha256 "e318e66953ce08f36916318c4740afc47879a8ad700f7b7359c6917fe3c55afc"
 
-  revision 1
   preserve_rpath
 
   depends_on "go" => :build
