@@ -58,7 +58,8 @@ class MeshLocal < Formula
       Quit other copies of Mesh, then run mesh-local to start the menu bar app.
       Select Open Dashboard and optionally Launch at Login. The existing Mesh
       data directory is reused. The loopback portal opens without a password.
-      Automatic daily updates are enabled in the app menu.
+      Mesh checks for updates about once an hour while open and relaunches
+      after installing an automatic update.
       An older WireGuard service needs a one-time administrator-approved
       companion upgrade to enable renewal without repeated prompts.
       Reset & Recovery requires confirmation before removing local data.
