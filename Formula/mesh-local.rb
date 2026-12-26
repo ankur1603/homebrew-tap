@@ -1,9 +1,9 @@
 class MeshLocal < Formula
   desc "Build and run the Mesh menu bar app and inference portal locally"
   homepage "https://github.com/ankur1603/ai-inference-mesh"
-  url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-local-v0.1.0-preview.16/mesh-source.tar.gz"
-  version "0.1.0-preview.16"
-  sha256 "66e233ac73dfc534299b146ca53b3db909c34e4b9b2cff4fca4204a5528a6a7b"
+  url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-local-v0.1.0-preview.20/mesh-source.tar.gz"
+  version "0.1.0-preview.20"
+  sha256 "79a9ae5e35d16c75f999924982e30d6214dded45b77afdadfaf4021153e2e9db"
 
   preserve_rpath
 
@@ -14,8 +14,8 @@ class MeshLocal < Formula
   depends_on "wireguard-tools"
 
   resource "runtime" do
-    url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-local-v0.1.0-preview.16/mesh-runtime-arm64.tar.gz"
-    sha256 "7d285a7a34c06ca0c8761853bf569b2b51ea231cfc9134664d269b5ad332aff5"
+    url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-local-v0.1.0-preview.20/mesh-runtime-arm64.tar.gz"
+    sha256 "2c6c1dee0bcdadb6106d96ce61d60fc81cf4ae2cc71d955c285cba016355653b"
   end
 
   def install
@@ -59,6 +59,8 @@ class MeshLocal < Formula
       Select Open Dashboard and optionally Launch at Login. The existing Mesh
       data directory is reused. The loopback portal opens without a password.
       Automatic daily updates are enabled in the app menu.
+      An older WireGuard service needs a one-time administrator-approved
+      companion upgrade to enable renewal without repeated prompts.
       Reset & Recovery requires confirmation before removing local data.
     EOS
   end
