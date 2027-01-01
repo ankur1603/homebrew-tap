@@ -14,13 +14,21 @@ class MeshLocal < Formula
   depends_on "wireguard-tools"
 
   resource "runtime" do
-    url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-local-v0.1.0-preview.26/mesh-runtime-arm64.tar.gz"
-    sha256 "101fedff681ee9144f75736aea7c4881387e1c67d44c1953ee5f307394526249"
+    url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-local-v0.1.0-preview.25/mesh-runtime-arm64.tar.gz"
+    sha256 "d46115229c3e7a0c4f7a6a2886c81cf7ce5e97d40376938d98962e9f31b82661"
+  end
+
+  resource "wireguard" do
+    url "https://github.com/ankur1603/ai-inference-mesh/releases/download/mesh-local-v0.1.0-preview.26/mesh-wireguard-arm64.tar.gz"
+    sha256 "180c1008769c79c2c0b9083057a333edefe5538c0257377fac84ef4ce633a022"
   end
 
   def install
     deps = buildpath/"deps"
     resource("runtime").stage deps
+    resource("wireguard").stage do
+      system "/usr/bin/install", "-m", "0755", "mesh-vpn", deps/"mesh-vpn"
+    end
     # Optional Tcl extensions are unused by MLX and have non-relocatable IDs.
     (deps/"python/lib/itcl4.3.5").rmtree
     (deps/"python/lib/thread3.0.4").rmtree
